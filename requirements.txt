@@ -1,0 +1,10 @@
+telethon
+qrcode[pil]
+requests
+langdetect
+deep-translator
+aiohttp
+yt-dlp
+faster-whisper
+pillow
+playwright
