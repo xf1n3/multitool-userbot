@@ -22,7 +22,7 @@ git clone https://github.com/xf1n3/multitool-userbot
 cd multitool-userbot
 python3 -m venv venv
 source venv/bin/activate
-pip install telethon qrcode[pil] requests langdetect deep-translator aiohttp yt-dlp faster-whisper pillow playwright
+pip install -r requirements.txt
 ```
 
 also install chromium so `.web` screenshots work:
@@ -108,6 +108,7 @@ loginctl enable-linger $USER
   ```bash
   systemctl --user stop xfinww-userbot
   ```
+
 ## windows setup
 
 yeah it works on windows too, just without `systemd`
@@ -125,7 +126,7 @@ yeah it works on windows too, just without `systemd`
    cd multitool-userbot
    python -m venv venv
    venv\Scripts\activate
-   pip install telethon qrcode[pil] requests langdetect deep-translator aiohttp yt-dlp faster-whisper pillow playwright
+   pip install -r requirements.txt
    playwright install chromium
    ```
 
