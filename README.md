@@ -140,75 +140,30 @@ yeah it works on windows too, just without `systemd`
 ## commands (prefix `.`)
 
 ### general & info
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.ping` | `.ping` | checks if the bot is alive and shows response delay |
-| `.help` | `.help` or `.help media` | shows command list or details for a category (`notes`, `reminders`, `clip`, `media`, `watch`, `autopost`, `utils`) |
-| `.user` | `.user` (or reply / `@username` / `id`) | shows info about a telegram user (id, username, status, dc, bio) |
-| `.info` | `.info` | shows current chat info (id, type, members count) |
-| `.stat` | `.stat` | shows chat stats based on recent messages (top active users, message count) |
-| `.wiki` | `.wiki python` or `.wiki ru питон` | searches wikipedia and sends a short summary |
-| `.weather` | `.weather Bishkek` | shows current weather and forecast for a city |
-| `.github` | `.github` | sends link to the bot's github repo |
-| `.resourcepack` | `.resourcepack` | sends link to the custom minecraft resourcepack |
+* `.ping` — checks bot status and latency.
+* `.help [category]` — list of commands or help for specific sections (`notes`, `reminders`, `clip`, `media`, `watch`, `autopost`, `utils`).
+* `.user` / `.info` — Telegram user info (ID, username, status, DC, bio).
+* `.stat` — chat statistics based on recent messages (active users, message counter).
+* `.wiki <query>` — brief summary from English Wikipedia.
+* `.weather <city>` — current weather and forecast.
+* `.github` / `.git` — link to the author's GitHub.
+* `.resourcepack` — link to the custom Minecraft resource pack.
 
 ### utilities & math
+* `.qr <text/link>` — generates a QR code.
+* `.translate` / `.tr` — translates text (defaults to English).
+* `.calc <expression>` — simple calculator.
+* `.convert <amount>` — currency converter (`RUB`, `USD`, `EUR` using Central Bank exchange rates).
+* `.date` — current date and day of the week.
+* `.random` / `.rand` — random number within a specified range.
+* `.choose <option1>/<option2>` — picks a random option.
 
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.qr` | `.qr https://example.com` (or reply) | generates a qr code image from text or link |
-| `.translate` / `.tr` | `.tr en привет` or `.tr hello` (or reply) | translates text to english (or any target language code) |
-| `.calc` | `.calc 2 + 2 * 5` | solves math expressions |
-| `.convert` | `.convert 100 usd to kgs` or `.convert 10 km to miles` | converts currencies, temperature, length, weight and volume |
-| `.date` | `.date` or `.date 31.12.2026` | shows current time or counts days until/since a target date |
-| `.random` | `.random 1 100` | picks a random number in the given range |
-| `.choose` | `.choose pizza, burger, sushi` | picks one random option from a comma-separated list |
+### notes & reminders
+* **Notes:** `.noteadd` (create), `.note <id>` (view), `.notes` (list), `.notedel <id>` (delete).
+* **Reminders:** `.remind <time> <text>`, `.reminders` (list), `.reminddel <id>` (delete).
+* **Timers:** `.timer <time>` (in-message countdown), `.timerstop` (stop).
 
-### notes
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.noteadd` | `.noteadd todo buy milk` (or reply) | saves a new note under the given name |
-| `.note` | `.note todo` | sends the saved note |
-| `.notes` | `.notes` | lists all saved notes |
-| `.notedel` | `.notedel todo` | deletes a saved note |
-
-### reminders & timers
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.remind` | `.remind 10m check oven` | sends you a reminder in saved messages after `s`/`m`/`h`/`d` |
-| `.reminders` | `.reminders` | shows all active reminders with their ids |
-| `.reminddel` | `.reminddel 1` | cancels an active reminder by id |
-| `.timer` | `.timer 5m` | starts a live countdown timer right in the chat message |
-| `.timerstop` | `.timerstop` | stops the running timer in the current chat |
-
-### clipboard
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.clipadd` | `.clipadd pass 12345` (or reply) | saves text into a named clipboard slot |
-| `.clip` | `.clip pass` | previews what's stored in a slot |
-| `.paste` | `.paste pass` | replaces your message with the text from that slot |
-| `.cliplist` | `.cliplist` | shows all saved clipboard slots |
-| `.clipdel` | `.clipdel pass` | deletes a clipboard slot |
-
-### media & web
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.video` | `.video <url>` | downloads video from youtube, tiktok, instagram or pinterest |
-| `.mp3` | `.mp3` (reply to video or voice) | extracts audio and converts it to `.mp3` |
-| `.text` | `.text` (reply to voice or video note) | transcribes speech to text using faster-whisper |
-| `.png` | `.png` (reply to sticker or image) | converts a static sticker or image into a `.png` file |
-| `.web` | `.web https://example.com` or `.web full <url>` | takes a desktop screenshot of a webpage (`full` captures the whole page) |
-
-### automation
-
-| command | example | what it does |
-| :--- | :--- | :--- |
-| `.afk` | `.afk sleeping` / `.afk off` | toggles afk mode and auto-replies when someone tags or dms you |
-| `.watch` | `.watch add word` / `del` / `list` / `clear` | notifies you in saved messages whenever a keyword appears in any chat |
-| `.autopost` | `.autopost add @chat 30m hello` / `del` / `list` | automatically sends a message to a chat on a timer (`m`/`h`/`d`) |
-
+### clipboard, media & automation
+* **Clipboard:** `.clip`, `.paste`, `.clipadd`, `.cliplist`, `.clipdel`.
+* **Media & Web:** `.video <url>` (YouTube, TikTok, IG, Pinterest), `.mp3` (extract audio), `.text` (speech transcription), `.png` (convert sticker/image), `.web <url>` (webpage screenshot).
+* **Automation:** `.afk` (AFK mode), `.watch` (keyword tracking), `.autopost` (scheduled auto-messages).
