@@ -1,0 +1,27 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Telegram session files (CRITICAL: never commit these!)
+*.session
+*.session-journal
+
+# Bot local storage & temp files
+.userbot_tmp/
+notes.json
+reminders.json
+buffer.json
+clip.json
+watch.json
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+.DS_Store
