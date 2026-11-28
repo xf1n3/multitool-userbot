@@ -25,3 +25,8 @@ watch.json
 .vscode/
 .idea/
 .DS_Store
+# Local AI models, configuration, history and logs
+/models/
+ai_config.json
+ai_history.json
+llama-server.log
