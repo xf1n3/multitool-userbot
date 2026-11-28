@@ -168,3 +168,75 @@ yeah it works on windows too, just without `systemd`
 * **Clipboard:** `.clip`, `.paste`, `.clipadd`, `.cliplist`, `.clipdel`.
 * **Media & Web:** `.video <url>` (YouTube, TikTok, IG, Pinterest), `.mp3` (extract audio), `.text` (speech transcription), `.png` (convert sticker/image), `.web <url>` (webpage screenshot).
 * **Automation:** `.afk` (AFK mode), `.watch` (keyword tracking), `.autopost` (scheduled auto-messages).
+
+## local AI assistant (llama.cpp)
+
+The userbot supports a local AI assistant powered by `llama.cpp`. No external AI API is required. The model is loaded only when the assistant is enabled.
+
+### installation
+
+On Arch Linux:
+
+```bash
+sudo pacman -S llama-cpp
+llama-server --version
+```
+
+Make sure `llama-server` is available in your `PATH`.
+
+### model setup
+
+Create a `models` directory next to `xfinww_userbot.py` and place your `.gguf` model inside:
+
+```bash
+mkdir -p models
+```
+
+On the first launch, the assistant automatically creates `ai_config.json`. You can also copy the example configuration:
+
+```bash
+cp ai_config.example.json ai_config.json
+```
+
+Set the `model` option to your model's filename:
+
+```json
+"model": "your-model.gguf"
+```
+
+### usage
+
+Start the userbot normally:
+
+```bash
+source venv/bin/activate
+python3 xfinww_userbot.py
+```
+
+Available Telegram commands:
+
+- `.ai on` — enable the assistant and start the local model server.
+- `.ai off` — disable the assistant and stop the server managed by the userbot.
+- `.ai status` — show assistant status.
+- `.ai models` — list available GGUF models.
+- `.ai model <filename>` — switch the active model.
+- `.ai reset` — clear conversation history for the current chat.
+- `.ai <message>` — send a message to the local assistant.
+
+### configuration
+
+The assistant settings are stored in `ai_config.json`. You can configure:
+
+- Model filename and server command.
+- CPU threads and context size.
+- Batch and micro-batch sizes.
+- KV cache types and Flash Attention.
+- Temperature, top-p and maximum response tokens.
+- System prompt and request timeout.
+- Additional `llama-server` arguments.
+
+Conversation history is stored separately in `ai_history.json`.
+
+The default server address is `127.0.0.1:9931`. The assistant does not expose the API to your local network by default.
+
+When disabled, the assistant does not start or load the model. If you started `llama-server` manually, the userbot cannot stop that external process.
